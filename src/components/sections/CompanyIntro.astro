@@ -1,0 +1,175 @@
+---
+import company from "../../data/company.json";
+---
+
+<section class="home-company" aria-labelledby="home-company-title">
+  <div class="home-company-inner">
+    <div class="home-company-heading">
+      <p class="home-company-eyebrow">The company / 03</p>
+      <h2 id="home-company-title">One team from first drawing to final bolt.</h2>
+    </div>
+
+    <div class="home-company-body">
+      <p class="home-company-lead">
+        Founded in Shenzhen in 1998, GSIN connects design coordination, steel fabrication and site delivery.
+      </p>
+      <p>
+        Its record spans 72 supertall buildings, 62 long-span structures and projects in 80 Chinese cities and overseas markets.
+      </p>
+
+      <dl class="home-company-facts">
+        <div><dt>Founded</dt><dd>{company.founded}</dd></div>
+        <div><dt>Headquarters</dt><dd>{company.location}</dd></div>
+        <div><dt>NEEQ stock code</dt><dd>839696</dd></div>
+        <div><dt>National high-tech enterprise</dt><dd>Confirmed</dd></div>
+      </dl>
+    </div>
+
+    <div class="home-company-capabilities">
+      <article><span>01</span><h3>Engineering</h3><p>Structural coordination for complex buildings.</p></article>
+      <article><span>02</span><h3>Fabrication</h3><p>Steel component production and delivery.</p></article>
+      <article><span>03</span><h3>Construction</h3><p>Site delivery for complete projects.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-company {
+    padding-block: clamp(5rem, 9vw, 8.5rem);
+    background: var(--color-primary-dark);
+    color: var(--color-footer-text);
+  }
+
+  .home-company-inner {
+    display: grid;
+    grid-template-columns: minmax(18rem, 0.95fr) minmax(22rem, 1.05fr);
+    gap: clamp(2rem, 7vw, 7rem);
+    width: min(100%, 92rem);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.2vw, 4rem);
+  }
+
+  .home-company-eyebrow {
+    margin: 0 0 1.2rem;
+    color: var(--color-accent);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .home-company-heading h2 {
+    max-width: 11ch;
+    margin: 0;
+    font-size: clamp(3rem, 5.4vw, 5.75rem);
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  .home-company-body > p {
+    margin: 0;
+    color: rgba(244, 239, 227, 0.65);
+    line-height: 1.75;
+  }
+
+  .home-company-body > p + p {
+    margin-top: 1.2rem;
+  }
+
+  .home-company-lead {
+    color: var(--color-footer-text) !important;
+    font-size: clamp(1.2rem, 1.65vw, 1.52rem);
+    line-height: 1.5 !important;
+  }
+
+  .home-company-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 2.25rem 0 0;
+    border-top: 1px solid rgba(244, 239, 227, 0.18);
+  }
+
+  .home-company-facts div {
+    padding-block: 1rem;
+    border-bottom: 1px solid rgba(244, 239, 227, 0.18);
+  }
+
+  .home-company-facts div:nth-child(odd) {
+    padding-right: 1rem;
+  }
+
+  .home-company-facts div:nth-child(even) {
+    padding-left: 1rem;
+    border-left: 1px solid rgba(244, 239, 227, 0.18);
+  }
+
+  .home-company-facts dt {
+    color: rgba(244, 239, 227, 0.48);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .home-company-facts dd {
+    margin: 0.4rem 0 0;
+    font-size: 0.9rem;
+  }
+
+  .home-company-capabilities {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+    border-top: 1px solid rgba(244, 239, 227, 0.2);
+  }
+
+  .home-company-capabilities article {
+    padding: 1.5rem clamp(1rem, 2.5vw, 2.4rem) 0 0;
+    border-right: 1px solid rgba(244, 239, 227, 0.16);
+  }
+
+  .home-company-capabilities article + article {
+    padding-left: clamp(1rem, 2.5vw, 2.4rem);
+  }
+
+  .home-company-capabilities article:last-child {
+    border-right: 0;
+  }
+
+  .home-company-capabilities span {
+    color: var(--color-brand-green);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+
+  .home-company-capabilities h3 {
+    margin: 1rem 0 0;
+    font-size: 1.6rem;
+  }
+
+  .home-company-capabilities p {
+    margin: 0.65rem 0 0;
+    color: rgba(244, 239, 227, 0.58);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 57.99rem) {
+    .home-company-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .home-company-capabilities {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .home-company-capabilities article,
+    .home-company-capabilities article + article {
+      padding: 1.25rem 0 0;
+      border-right: 0;
+      border-top: 1px solid rgba(244, 239, 227, 0.16);
+    }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Container from "../../components/ui/Container.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductCard from "../../components/product/ProductCard.astro";
+import { getPublishedProjects } from "../../lib/projects";
+import { getPublishedProducts } from "../../lib/products";
+import { copy } from "../../lib/copy";
+import { makePageTitle } from "../../lib/seo";
+export async function getStaticPaths() {
+  return (await getPublishedProjects()).map(project => ({params: {slug: project.data.slug}, props: {project}}));
+}
+interface Props { project: CollectionEntry<"projects">; }
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const related = (await getPublishedProducts()).filter(({data: product}) => data.products.includes(product.slug));
+---
+<BaseLayout title={makePageTitle(data.title)} description={data.summary} image={data.images[0]?.src}>
+  <Container class="forge-catalog">
+    <a class="forge-text-link" href="/projects/">{copy.projects}</a>
+    <div class="forge-case-heading"><h1 class="forge-title">{data.title}</h1><p class="forge-intro">{data.summary}</p></div>
+    <div class="forge-case-photos">
+      {data.images.map(image => <img src={image.src} alt={image.alt} width="1000" height="640" loading="lazy" />)}
+    </div>
+    {project.body?.trim() && <article class="prose-site forge-case-body"><Content /></article>}
+    {related.length > 0 && <section class="forge-case-related"><h2 class="forge-heading">{copy.related}</h2><div class="forge-product-grid">{related.map(product => <ProductCard product={product} />)}</div></section>}
+    <a class="forge-text-link" href="#contact">{copy.inquiry}</a>
+  </Container>
+</BaseLayout>

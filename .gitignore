@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.tmp/
+.hallmark/
+*.log
+.env
+.env.*
+!.env.example
+
+# Raw source materials are private by default.
+materials/*
+!materials/README.md

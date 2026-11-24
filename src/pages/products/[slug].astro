@@ -1,0 +1,44 @@
+---
+import { copy } from "../../lib/copy";
+import { render, type CollectionEntry } from "astro:content";
+import ProductGallery from "../../components/product/ProductGallery.astro";
+import ProductSpecs from "../../components/product/ProductSpecs.astro";
+import Button from "../../components/ui/Button.astro";
+import Container from "../../components/ui/Container.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedProducts } from "../../lib/products";
+import { siteConfig } from "../../../site.config";
+
+export async function getStaticPaths() {
+  return (await getPublishedProducts())
+    .filter(({ data }) => !siteConfig.sampleDetailSlug || data.slug === siteConfig.sampleDetailSlug)
+    .map((product) => ({ params: { slug: product.data.slug }, props: { product } }));
+}
+interface Props {
+  product: CollectionEntry<"products">;
+}
+const { product } = Astro.props;
+const { data } = product;
+const { Content } = await render(product);
+const contact = siteConfig.sampleDetailSlug ? "#contact" : "/contact/";
+---
+<BaseLayout title={data.seo.title} description={data.seo.description} image={data.images[0]?.src}>
+  <Container class="forge-detail">
+    <a href="/products/" class="forge-text-link">{copy.back}</a>
+    <section class:list={["forge-detail-top", data.images.length > 0 && "forge-detail-with-image"]}>
+      <div class="forge-detail-title">
+        <h1 class="forge-title">{data.title}</h1>
+        <p class="forge-intro">{data.summary}</p>
+        {data.models.length > 0 && <p class="forge-detail-models">{data.models.join(" / ")}</p>}
+        <ProductSpecs specifications={data.specifications} title={data.models.length > 1 ? copy.series : copy.specs} />
+        <Button href={contact}>{copy.inquiry}</Button>
+      </div>
+      {data.images.length > 0 && <ProductGallery images={data.images} />}
+    </section>
+    {product.body?.trim() && (
+      <section class="forge-detail-information">
+        <article class="prose-site"><Content /></article>
+      </section>
+    )}
+  </Container>
+</BaseLayout>

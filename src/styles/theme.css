@@ -1,0 +1,21 @@
+:root {
+  --color-footer-bg: #071c17;
+  --color-footer-text: #f4efe3;
+  --color-footer-muted: #a7bdb3;
+  --color-footer-line: #2a4a3f;
+  --color-ink: #17231f;
+  --color-muted: #53625c;
+  --color-surface: #f4f1e9;
+  --color-card: #fbf9f4;
+  --color-photo: #e7e4db;
+  --color-line: #d7d2c6;
+  --color-primary: #0b3b31;
+  --color-primary-dark: #062820;
+  --color-accent: #8ac5a7;
+  --color-brand-green: #31a370;
+  --color-sand: #d9c6a1;
+  --font-heading: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --shadow-card: 0 20px 60px rgba(7, 28, 23, 0.1);
+  --radius-card: 0.25rem;
+}

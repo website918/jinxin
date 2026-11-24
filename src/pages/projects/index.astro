@@ -1,0 +1,22 @@
+---
+import Container from "../../components/ui/Container.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedProjects } from "../../lib/projects";
+import { copy } from "../../lib/copy";
+import { makePageTitle } from "../../lib/seo";
+const projects = await getPublishedProjects();
+---
+<BaseLayout title={makePageTitle(copy.projects)} description={copy.projects}>
+  <Container class="forge-catalog">
+    <h1 class="forge-title">{copy.projects}</h1>
+    <div class="forge-project-grid">
+      {projects.map(({data}) => (
+        <a class="forge-case-card" href={`/projects/${data.slug}/`}>
+          {data.images[0] && <img src={data.images[0].src} alt={data.images[0].alt} width="900" height="560" loading="lazy" />}
+          <div><h2 class="forge-heading">{data.title}</h2><p>{data.summary}</p></div>
+        </a>
+      ))}
+    </div>
+    {projects.length === 0 && <p class="forge-intro">{copy.noProjects}</p>}
+  </Container>
+</BaseLayout>

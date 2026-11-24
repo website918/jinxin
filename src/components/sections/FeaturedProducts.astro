@@ -1,0 +1,225 @@
+---
+import { getPublishedProducts } from "../../lib/products";
+
+const products = (await getPublishedProducts()).filter(({ data }) => data.featured).slice(0, 4);
+---
+
+{products.length > 0 && (
+  <section class="home-homes" aria-labelledby="home-homes-title">
+    <div class="home-homes-inner">
+      <header class="home-homes-head">
+        <div>
+          <p class="home-eyebrow">GSIN Homes / 02</p>
+          <h2 id="home-homes-title">A new way to build a family home.</h2>
+        </div>
+        <div class="home-homes-intro">
+          <p>Steel-framed villas planned around real sites, with the structure, envelope and interior delivery coordinated as one system.</p>
+          <a href="/products/">Explore all plans <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <div class="home-plan-grid">
+        {products.map(({ data }, index) => (
+          <a href={`/products/${data.slug}/`} class="home-plan">
+            <div class="home-plan-media">
+              {data.images[0] && <img src={data.images[0].src} alt={data.images[0].alt} loading="lazy" />}
+              <span>0{index + 1}</span>
+            </div>
+            <div class="home-plan-copy">
+              <p>{data.category}</p>
+              <h3>{data.title}</h3>
+              <dl>
+                {data.specifications.slice(0, 3).map((spec) => (
+                  <div><dt>{spec.label}</dt><dd>{spec.value}</dd></div>
+                ))}
+              </dl>
+              <strong>View plan <span aria-hidden="true">↗</span></strong>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .home-homes {
+    padding-block: clamp(5rem, 9vw, 8.5rem);
+    background: #ebe6da;
+  }
+
+  .home-homes-inner {
+    width: min(100%, 92rem);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.2vw, 4rem);
+  }
+
+  .home-homes-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(19rem, 0.55fr);
+    align-items: end;
+    gap: 3rem;
+    margin-bottom: clamp(2.25rem, 5vw, 4rem);
+  }
+
+  .home-eyebrow {
+    margin: 0 0 1rem;
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .home-homes-head h2 {
+    max-width: 11ch;
+    margin: 0;
+    font-size: clamp(3rem, 5.7vw, 6rem);
+    letter-spacing: -0.035em;
+    line-height: 0.9;
+  }
+
+  .home-homes-intro p {
+    margin: 0 0 1.5rem;
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .home-homes-intro a {
+    display: inline-block;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--color-ink);
+    color: var(--color-ink);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .home-homes-intro a span {
+    margin-left: 0.6rem;
+    color: var(--color-brand-green);
+  }
+
+  .home-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.8rem, 1.6vw, 1.4rem);
+  }
+
+  .home-plan {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .home-plan-media {
+    position: relative;
+    overflow: clip;
+    aspect-ratio: 4 / 5;
+    background: var(--color-photo);
+  }
+
+  .home-plan-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .home-plan:hover .home-plan-media img {
+    transform: scale(1.025);
+  }
+
+  .home-plan-media > span {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    background: rgba(244, 241, 233, 0.92);
+    color: var(--color-primary-dark);
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+  }
+
+  .home-plan-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-ink);
+  }
+
+  .home-plan-copy > p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .home-plan-copy h3 {
+    margin: 0.42rem 0 0;
+    font-size: clamp(1.55rem, 2vw, 2rem);
+    line-height: 1;
+  }
+
+  .home-plan-copy dl {
+    display: grid;
+    gap: 0.2rem;
+    margin: 1rem 0 0;
+  }
+
+  .home-plan-copy dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--color-muted);
+    font-size: 0.72rem;
+  }
+
+  .home-plan-copy dd {
+    margin: 0;
+    color: var(--color-ink);
+    text-align: right;
+  }
+
+  .home-plan-copy strong {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .home-plan-copy strong span {
+    margin-left: 0.5rem;
+    color: var(--color-brand-green);
+  }
+
+  @media (max-width: 63.99rem) {
+    .home-homes-head {
+      grid-template-columns: 1fr;
+    }
+
+    .home-plan-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 35rem) {
+    .home-plan-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

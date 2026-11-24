@@ -1,0 +1,176 @@
+---
+import company from "../../data/company.json";
+import { siteConfig } from "../../../site.config";
+
+const navigation = siteConfig.sampleDetailSlug
+  ? siteConfig.navigation.filter(({ href }) => href === "/" || href === "/products/")
+  : siteConfig.navigation;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" id="contact">
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <a href="/" aria-label={`${company.name} home`}>
+        <img src={company.logo} alt="" width="130" height="108" />
+        <span><strong>GSIN</strong><small>Green Building</small></span>
+      </a>
+      <p>{company.tagline} Integrated steel construction and steel-framed homes, engineered in Shenzhen since 1998.</p>
+    </div>
+
+    <nav aria-label="Footer navigation">
+      <h2>Explore</h2>
+      <ul>{navigation.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </nav>
+
+    <div class="site-footer-capabilities">
+      <h2>Capabilities</h2>
+      <ul>
+        <li>Supertall steel structures</li>
+        <li>Long-span spatial structures</li>
+        <li>Prefabricated steel buildings</li>
+        <li>GSIN steel-framed homes</li>
+      </ul>
+    </div>
+
+    <div class="site-footer-company">
+      <h2>Company</h2>
+      <ul>
+        <li>Founded {company.founded}</li>
+        <li>{company.location}</li>
+        <li>NEEQ stock code 839696</li>
+        <li>National high-tech enterprise</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="site-footer-bottom">
+    <p>© {year} {company.name}</p>
+    <p>Steel construction · GSIN Homes</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-footer-bg);
+    color: var(--color-footer-text);
+  }
+
+  .site-footer-inner {
+    display: grid;
+    grid-template-columns: minmax(18rem, 1.5fr) repeat(3, minmax(10rem, 0.55fr));
+    gap: clamp(2rem, 5vw, 5rem);
+    width: min(100%, 92rem);
+    margin-inline: auto;
+    padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4.2vw, 4rem) 3rem;
+  }
+
+  .site-footer-brand > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .site-footer-brand img {
+    width: 2.3rem;
+    height: auto;
+  }
+
+  .site-footer-brand a span {
+    display: grid;
+    line-height: 1;
+  }
+
+  .site-footer-brand strong {
+    font-size: 1.15rem;
+    letter-spacing: 0.13em;
+  }
+
+  .site-footer-brand small {
+    margin-top: 0.25rem;
+    color: var(--color-footer-muted);
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .site-footer-brand p {
+    max-width: 28rem;
+    margin: 1.5rem 0 0;
+    color: var(--color-footer-muted);
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  .site-footer h2 {
+    margin: 0 0 1.15rem;
+    color: var(--color-footer-text);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .site-footer ul {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer li,
+  .site-footer li a {
+    color: var(--color-footer-muted);
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+
+  .site-footer li a {
+    text-decoration: none;
+  }
+
+  .site-footer li a:hover {
+    color: var(--color-footer-text);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    width: min(100%, 92rem);
+    margin-inline: auto;
+    padding: 1.25rem clamp(1.25rem, 4.2vw, 4rem);
+    border-top: 1px solid var(--color-footer-line);
+  }
+
+  .site-footer-bottom p {
+    margin: 0;
+    color: var(--color-footer-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 63.99rem) {
+    .site-footer-inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 35rem) {
+    .site-footer-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

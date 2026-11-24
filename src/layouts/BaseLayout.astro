@@ -1,0 +1,54 @@
+---
+import { siteConfig } from "../../site.config";
+import { copy } from "../lib/copy";
+import Footer from "../components/layout/Footer.astro";
+import Header from "../components/layout/Header.astro";
+import SeoHead from "../components/SeoHead.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description, image, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang={siteConfig.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <SeoHead title={title} description={description} image={image} noindex={noindex} />
+  </head>
+  <body>
+    <a href="#main-content" class="site-skip">{copy.skip}</a>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .site-skip {
+    position: fixed;
+    top: -100%;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--color-footer-text);
+    color: var(--color-primary-dark);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .site-skip:focus {
+    top: 1rem;
+  }
+</style>

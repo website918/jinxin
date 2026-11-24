@@ -1,0 +1,309 @@
+---
+import { getPublishedProducts } from "../../lib/products";
+
+const products = await getPublishedProducts();
+const homeImage = products.find(({ data }) => data.slug === "chenyuan-150")?.data.images[0];
+---
+
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <div class="home-hero-copy">
+    <div class="home-hero-message">
+      <h1 id="home-hero-title">Built in steel.<br /><em>Made for living.</em></h1>
+      <p>
+        From 358.7-metre towers to precision-built homes, GSIN brings engineering, fabrication and construction
+        together across China and overseas.
+      </p>
+      <div class="home-hero-actions">
+        <a class="home-hero-button home-hero-button-solid" href="/projects/">Explore steelwork <span aria-hidden="true">↗</span></a>
+        <a class="home-hero-button" href="/products/">Discover GSIN Homes <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <dl class="home-hero-stats" aria-label="Selected company facts">
+      <div><dt>72</dt><dd>Supertall projects</dd></div>
+      <div><dt>62</dt><dd>Long-span structures</dd></div>
+      <div><dt>15</dt><dd>Steel structure gold awards</dd></div>
+    </dl>
+  </div>
+
+  <div class="home-hero-media">
+    <a class="home-hero-panel" href="/projects/" aria-label="Explore GSIN steel engineering projects">
+      <img src="/media/company/gsin-steel-construction.jpg" alt="Steel structure under construction above Shenzhen" fetchpriority="high" />
+      <span class="home-hero-panel-copy">
+        <span class="home-hero-index">01 / Steel engineering</span>
+        <strong>Structures that hold the skyline</strong>
+        <small>Supertall · Long-span · Prefabricated</small>
+      </span>
+      <span class="home-hero-arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <a class="home-hero-panel" href="/products/" aria-label="Discover GSIN Homes">
+      {homeImage && <img src={homeImage.src} alt={homeImage.alt} fetchpriority="high" />}
+      <span class="home-hero-panel-copy">
+        <span class="home-hero-index">02 / GSIN Homes</span>
+        <strong>Homes planned from the steel up</strong>
+        <small>Four villa plans · Steel-framed construction</small>
+      </span>
+      <span class="home-hero-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .home-hero {
+    --hero-pad: clamp(2rem, calc(4.2vw + 1rem), 10rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    min-height: calc(100svh - 4.5rem);
+    background: var(--color-primary);
+    color: var(--color-footer-text);
+  }
+
+  .home-hero-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(2rem, 4.2vh, 3.5rem) var(--hero-pad) clamp(1.75rem, 3.4vh, 2.75rem);
+    border-right: 1px solid rgba(244, 239, 227, 0.17);
+  }
+
+  .home-hero-message {
+    margin-block: auto;
+    padding-block: clamp(2.5rem, 6vh, 5rem);
+  }
+
+  .home-hero h1 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(4rem, 5.25vw, 5.6rem);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 0.88;
+    white-space: nowrap;
+  }
+
+  .home-hero h1 em {
+    color: var(--color-sand);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .home-hero-message > p {
+    max-width: 36rem;
+    margin: clamp(1.4rem, 2.7vh, 2rem) 0 0;
+    color: rgba(244, 239, 227, 0.7);
+    font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+    line-height: 1.65;
+  }
+
+  .home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: clamp(1.45rem, 3vh, 2.1rem);
+  }
+
+  .home-hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 13.4rem;
+    min-height: 3.05rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(244, 239, 227, 0.3);
+    color: var(--color-footer-text);
+    font-size: 0.77rem;
+    font-weight: 650;
+    letter-spacing: 0.035em;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .home-hero-button span {
+    margin-left: 1.2rem;
+    font-size: 0.92rem;
+  }
+
+  .home-hero-button-solid {
+    border-color: var(--color-sand);
+    background: var(--color-sand);
+    color: var(--color-primary-dark);
+  }
+
+  .home-hero-button:hover {
+    border-color: var(--color-footer-text);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .home-hero-button-solid:hover {
+    border-color: var(--color-footer-text);
+    background: var(--color-footer-text);
+  }
+
+  .home-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(244, 239, 227, 0.18);
+  }
+
+  .home-hero-stats div {
+    min-width: 0;
+  }
+
+  .home-hero-stats dt {
+    font-family: var(--font-heading);
+    font-size: clamp(1.7rem, 2.25vw, 2.25rem);
+    line-height: 0.95;
+  }
+
+  .home-hero-stats dd {
+    max-width: 9rem;
+    margin: 0.42rem 0 0;
+    color: rgba(244, 239, 227, 0.54);
+    font-size: 0.7rem;
+    font-weight: 550;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  .home-hero-media {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+    background: #0a201a;
+  }
+
+  .home-hero-panel {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 0;
+    overflow: clip;
+    border-bottom: 1px solid rgba(244, 239, 227, 0.2);
+    color: var(--color-footer-text);
+    text-decoration: none;
+    isolation: isolate;
+  }
+
+  .home-hero-panel:last-child {
+    border-bottom: 0;
+  }
+
+  .home-hero-panel img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .home-hero-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(5, 21, 17, 0.12) 20%, rgba(5, 21, 17, 0.83) 100%),
+      linear-gradient(90deg, rgba(5, 21, 17, 0.26), transparent 65%);
+  }
+
+  .home-hero-panel:first-child img {
+    object-position: center 46%;
+  }
+
+  .home-hero-panel:last-child img {
+    object-position: center 56%;
+  }
+
+  .home-hero-panel:hover img {
+    transform: scale(1.025);
+  }
+
+  .home-hero-panel-copy {
+    display: grid;
+    gap: 0.35rem;
+    max-width: 34rem;
+    padding: clamp(1.4rem, 2.9vw, 2.4rem);
+  }
+
+  .home-hero-index {
+    color: rgba(244, 239, 227, 0.64);
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .home-hero-panel-copy strong {
+    font-family: var(--font-heading);
+    font-size: clamp(1.7rem, 2.35vw, 2.35rem);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+  }
+
+  .home-hero-panel-copy small {
+    margin-top: 0.4rem;
+    color: rgba(244, 239, 227, 0.63);
+    font-size: 0.71rem;
+    font-weight: 550;
+    letter-spacing: 0.04em;
+  }
+
+  .home-hero-arrow {
+    position: absolute;
+    right: clamp(1.4rem, 2.9vw, 2.4rem);
+    bottom: clamp(1.4rem, 2.9vw, 2.4rem);
+    display: grid;
+    place-items: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    border: 1px solid rgba(244, 239, 227, 0.45);
+    border-radius: 50%;
+    font-size: 0.95rem;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .home-hero-panel:hover .home-hero-arrow {
+    background: var(--color-footer-text);
+    color: var(--color-primary-dark);
+  }
+
+  @media (max-height: 47rem) and (min-width: 58rem) {
+    .home-hero h1 { font-size: clamp(3.4rem, 4.8vw, 4.8rem); }
+    .home-hero-message { padding-block: 2rem; }
+    .home-hero-stats { display: none; }
+  }
+
+  @media (max-width: 57.99rem) {
+    .home-hero {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .home-hero-copy {
+      padding-block: 2.5rem 2rem;
+      border-right: 0;
+      border-bottom: 1px solid rgba(244, 239, 227, 0.18);
+    }
+
+    .home-hero-message {
+      padding-block: 3.5rem;
+    }
+
+    .home-hero h1 {
+      font-size: clamp(3.6rem, 12vw, 5rem);
+    }
+
+    .home-hero-media {
+      grid-template-rows: repeat(2, 18rem);
+    }
+  }
+</style>

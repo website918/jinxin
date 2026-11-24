@@ -1,0 +1,250 @@
+---
+import company from "../../data/company.json";
+import { siteConfig } from "../../../site.config";
+
+const path = Astro.url.pathname;
+const navigation = siteConfig.sampleDetailSlug
+  ? siteConfig.navigation.filter(({ href }) => href === "/" || href === "/products/")
+  : siteConfig.navigation;
+const isActive = (href: string) => href === "/" ? path === "/" : path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" aria-label={`${company.name} home`} class="site-brand">
+      <img src={company.logo} alt="" width="130" height="108" class="site-brand-mark" />
+      <span class="site-brand-type">
+        <strong>GSIN</strong>
+        <small>Green Building</small>
+      </span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="site-nav">
+      {navigation.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <a href="/projects/" class="site-header-action">
+      View projects <span aria-hidden="true">↗</span>
+    </a>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="site-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open navigation"
+    >
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="site-mobile-menu" hidden>
+    <nav aria-label="Mobile navigation">
+      {navigation.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
+      ))}
+      <a href="/projects/">View projects <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 20;
+    background: var(--color-primary-dark);
+    color: var(--color-footer-text);
+    border-bottom: 1px solid rgba(244, 239, 227, 0.15);
+  }
+
+  .site-header-inner {
+    display: flex;
+    align-items: center;
+    width: min(100%, 100rem);
+    min-height: 4.5rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.2vw, 4rem);
+  }
+
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-shrink: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .site-brand-mark {
+    width: 2.2rem;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .site-brand-type {
+    display: grid;
+    line-height: 1;
+  }
+
+  .site-brand-type strong {
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+
+  .site-brand-type small {
+    margin-top: 0.27rem;
+    color: var(--color-footer-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.4rem, 2.8vw, 2.75rem);
+    margin-left: auto;
+  }
+
+  .site-nav a,
+  .site-header-action,
+  .site-mobile-menu a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .site-nav a {
+    position: relative;
+    padding-block: 0.5rem;
+    color: rgba(244, 239, 227, 0.72);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    transition: color 160ms ease;
+  }
+
+  .site-nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--color-brand-green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 160ms ease;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current="page"] {
+    color: var(--color-footer-text);
+  }
+
+  .site-nav a:hover::after,
+  .site-nav a[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .site-header-action {
+    margin-left: clamp(1.75rem, 4vw, 4rem);
+    padding: 0.72rem 1rem;
+    border: 1px solid rgba(244, 239, 227, 0.3);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .site-header-action span {
+    margin-left: 0.55rem;
+    color: var(--color-brand-green);
+  }
+
+  .site-header-action:hover {
+    border-color: var(--color-brand-green);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .site-menu-toggle {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: auto;
+    border: 1px solid rgba(244, 239, 227, 0.3);
+    background: transparent;
+  }
+
+  .site-menu-toggle span {
+    display: block;
+    width: 1.1rem;
+    height: 1px;
+    margin: 0.25rem auto;
+    background: currentColor;
+  }
+
+  .site-mobile-menu {
+    border-top: 1px solid rgba(244, 239, 227, 0.15);
+  }
+
+  .site-mobile-menu nav {
+    display: grid;
+    width: min(100%, 100rem);
+    margin-inline: auto;
+    padding: 1rem clamp(1.25rem, 4.2vw, 4rem) 1.5rem;
+  }
+
+  .site-mobile-menu a {
+    padding-block: 0.85rem;
+    border-bottom: 1px solid rgba(244, 239, 227, 0.12);
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+  }
+
+  .site-mobile-menu a:last-child {
+    border-bottom: 0;
+  }
+
+  @media (max-width: 57.99rem) {
+    .site-nav,
+    .site-header-action {
+      display: none;
+    }
+
+    .site-menu-toggle {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const menu = document.querySelector<HTMLElement>("#mobile-menu");
+
+  const closeMenu = () => {
+    if (menu) menu.hidden = true;
+    button?.setAttribute("aria-expanded", "false");
+    button?.setAttribute("aria-label", "Open navigation");
+  };
+
+  button?.addEventListener("click", () => {
+    const willOpen = menu?.hidden ?? false;
+    if (menu) menu.hidden = !willOpen;
+    button.setAttribute("aria-expanded", String(willOpen));
+    button.setAttribute("aria-label", willOpen ? "Close navigation" : "Open navigation");
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+</script>

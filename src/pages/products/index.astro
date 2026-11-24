@@ -1,0 +1,47 @@
+---
+import solutionData from "../../data/solutions.json";
+import ProductCard from "../../components/product/ProductCard.astro";
+import Container from "../../components/ui/Container.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedProducts } from "../../lib/products";
+import { copy } from "../../lib/copy";
+import { makePageTitle } from "../../lib/seo";
+const solutions = solutionData as Array<{title: string; description: string}>;
+const products = await getPublishedProducts();
+const categories = [...new Set(products.map(({data}) => data.category).filter(Boolean))];
+---
+<BaseLayout title={makePageTitle(copy.products)} description={copy.products}>
+  <Container class="forge-catalog">
+    <div class="forge-section-heading">
+      <h1 class="forge-title">{copy.products}</h1>
+      <a href="#contact" class="forge-text-link">{copy.contact}</a>
+    </div>
+    {categories.length > 0 && (
+      <div class="forge-filters" role="group" aria-label={copy.category}>
+        <button type="button" data-category-filter="" aria-pressed="true">{copy.all}</button>
+        {categories.map(category => <button type="button" data-category-filter={category} aria-pressed="false">{category}</button>)}
+      </div>
+    )}
+    <p class="forge-result" aria-live="polite"><span data-product-count>{products.length}</span> {copy.result}</p>
+    <div class="forge-product-grid">
+      {products.map(product => <div data-product-item data-category={product.data.category}><ProductCard product={product} /></div>)}
+    </div>
+    {solutions.length > 0 && <section class="forge-solutions">
+      <h2 class="forge-heading">{copy.solutions}</h2>
+      <div class="forge-solution-grid">{solutions.map(solution => <article><h3>{solution.title}</h3><p>{solution.description}</p></article>)}</div>
+    </section>}
+  </Container>
+</BaseLayout>
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-category-filter]")];
+  const items = [...document.querySelectorAll<HTMLElement>("[data-product-item]")];
+  const count = document.querySelector("[data-product-count]");
+  function selectCategory(category: string) {
+    if (!buttons.some(button => button.dataset.categoryFilter === category)) return;
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.categoryFilter === category)));
+    items.forEach(item => { item.hidden = Boolean(category) && item.dataset.category !== category; });
+    if (count) count.textContent = String(items.filter(item => !item.hidden).length);
+  }
+  buttons.forEach(button => button.addEventListener("click", () => selectCategory(button.dataset.categoryFilter ?? "")));
+  selectCategory(new URLSearchParams(location.search).get("category") ?? "");
+</script>
