@@ -1,44 +1,591 @@
 ---
-import { copy } from "../../lib/copy";
 import { render, type CollectionEntry } from "astro:content";
-import ProductGallery from "../../components/product/ProductGallery.astro";
-import ProductSpecs from "../../components/product/ProductSpecs.astro";
-import Button from "../../components/ui/Button.astro";
-import Container from "../../components/ui/Container.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPublishedProducts } from "../../lib/products";
-import { siteConfig } from "../../../site.config";
 
 export async function getStaticPaths() {
   return (await getPublishedProducts())
-    .filter(({ data }) => !siteConfig.sampleDetailSlug || data.slug === siteConfig.sampleDetailSlug)
     .map((product) => ({ params: { slug: product.data.slug }, props: { product } }));
 }
+
 interface Props {
   product: CollectionEntry<"products">;
 }
+
 const { product } = Astro.props;
 const { data } = product;
 const { Content } = await render(product);
-const contact = siteConfig.sampleDetailSlug ? "#contact" : "/contact/";
+const image = data.images[0];
+const products = await getPublishedProducts();
+const related = products.filter(({ data: item }) => item.slug !== data.slug).slice(0, 3);
+const structure = data.specifications.find((item) => item.label === "Main structure")?.value ?? "Steel frame";
 ---
-<BaseLayout title={data.seo.title} description={data.seo.description} image={data.images[0]?.src}>
-  <Container class="forge-detail">
-    <a href="/products/" class="forge-text-link">{copy.back}</a>
-    <section class:list={["forge-detail-top", data.images.length > 0 && "forge-detail-with-image"]}>
-      <div class="forge-detail-title">
-        <h1 class="forge-title">{data.title}</h1>
-        <p class="forge-intro">{data.summary}</p>
-        {data.models.length > 0 && <p class="forge-detail-models">{data.models.join(" / ")}</p>}
-        <ProductSpecs specifications={data.specifications} title={data.models.length > 1 ? copy.series : copy.specs} />
-        <Button href={contact}>{copy.inquiry}</Button>
+
+<BaseLayout title={data.seo.title} description={data.seo.description} image={image?.src}>
+  <article class="plan-detail">
+    <header class="plan-detail-hero">
+      <div class="plan-detail-copy">
+        <a class="plan-back" href="/products/">← All home plans</a>
+        <p class="plan-category">{data.category}</p>
+        <h1>{data.title}</h1>
+        <p class="plan-lede">{data.summary}</p>
+
+        <dl class="plan-headline-facts">
+          {data.specifications.slice(0, 3).map((specification) => (
+            <div>
+              <dt>{specification.label}</dt>
+              <dd>{specification.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {data.models.length > 0 && (
+          <p class="plan-options">Available as {data.models.join(" and ")}</p>
+        )}
+
+        <a class="plan-primary-link" href="/contact/">Discuss this plan <span aria-hidden="true">↗</span></a>
       </div>
-      {data.images.length > 0 && <ProductGallery images={data.images} />}
+
+      {image && (
+        <figure class="plan-detail-media">
+          <img src={image.src} alt={image.alt} width="1466" height="824" fetchpriority="high" />
+          <figcaption>
+            <span>{data.category}</span>
+            <strong>{data.title}</strong>
+          </figcaption>
+        </figure>
+      )}
+    </header>
+
+    <section class="plan-facts-band" aria-label="Plan specifications">
+      <div class="plan-facts-inner">
+        {data.specifications.map((specification) => (
+          <div class="plan-fact">
+            <span>{specification.label}</span>
+            <strong>{specification.value}</strong>
+          </div>
+        ))}
+      </div>
     </section>
-    {product.body?.trim() && (
-      <section class="forge-detail-information">
-        <article class="prose-site"><Content /></article>
+
+    <section class="plan-story">
+      <div class="plan-story-copy">
+        <p class="plan-eyebrow">The plan</p>
+        <h2>Designed around the way the house meets the site.</h2>
+        <div class="plan-prose">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="plan-story-aside">
+        <p class="plan-eyebrow">Built as a system</p>
+        <h2>{structure}. A complete delivery scope.</h2>
+        <ul>
+          <li><span>01</span>Heavy-steel or steel-frame main structure</li>
+          <li><span>02</span>ALC panel wall enclosure</li>
+          <li><span>03</span>Terracotta facade finish</li>
+          <li><span>04</span>Standardised interior package</li>
+        </ul>
+        <p class="plan-aside-note">
+          Share the site conditions, preferred plan and build programme so the scope can be matched to the project.
+        </p>
+        <a class="plan-aside-link" href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+
+    {related.length > 0 && (
+      <section class="plan-related" aria-labelledby="related-plans-title">
+        <div class="plan-related-inner">
+          <header>
+            <div>
+              <p class="plan-eyebrow">Other plans</p>
+              <h2 id="related-plans-title">Compare another site.</h2>
+            </div>
+            <a href="/products/">View all plans <span aria-hidden="true">↗</span></a>
+          </header>
+
+          <div class="plan-related-grid">
+            {related.map(({ data: item }) => (
+              <a href={`/products/${item.slug}/`} class="plan-related-card">
+                <div>
+                  {item.images[0] && <img src={item.images[0].src} alt={item.images[0].alt} loading="lazy" />}
+                </div>
+                <p>{item.category}</p>
+                <h3>{item.title}</h3>
+                <dl>
+                  {item.specifications.slice(0, 2).map((specification) => (
+                    <div><dt>{specification.label}</dt><dd>{specification.value}</dd></div>
+                  ))}
+                </dl>
+              </a>
+            ))}
+          </div>
+        </div>
       </section>
     )}
-  </Container>
+  </article>
 </BaseLayout>
+
+<style>
+  .plan-detail-hero {
+    display: grid;
+    grid-template-columns: minmax(22rem, 0.82fr) minmax(0, 1.18fr);
+    min-height: calc(100svh - 4.5rem);
+    background: var(--color-primary-dark);
+    color: var(--color-footer-text);
+  }
+
+  .plan-detail-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 4.2vw, 4rem);
+    border-right: 1px solid rgba(244, 239, 227, 0.16);
+  }
+
+  .plan-detail-copy > * {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+
+  .plan-back {
+    align-self: flex-start;
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+    color: rgba(244, 239, 227, 0.7);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .plan-category,
+  .plan-eyebrow {
+    margin: 0;
+    color: var(--color-brand-green);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .plan-detail-hero h1 {
+    margin: 0.8rem auto 0;
+    font-size: clamp(3.6rem, 6.4vw, 6.6rem);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .plan-lede {
+    margin: 1.35rem auto 0;
+    color: rgba(244, 239, 227, 0.7);
+    font-size: clamp(1rem, 1.3vw, 1.14rem);
+    line-height: 1.65;
+  }
+
+  .plan-headline-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 1.8rem auto 0;
+    border-top: 1px solid rgba(244, 239, 227, 0.2);
+  }
+
+  .plan-headline-facts div {
+    min-width: 0;
+    padding: 0.8rem 0.75rem 0.8rem 0;
+    border-bottom: 1px solid rgba(244, 239, 227, 0.2);
+  }
+
+  .plan-headline-facts div + div {
+    padding-left: 0.75rem;
+    border-left: 1px solid rgba(244, 239, 227, 0.2);
+  }
+
+  .plan-headline-facts dt {
+    color: rgba(244, 239, 227, 0.5);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  .plan-headline-facts dd {
+    margin: 0.35rem 0 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .plan-options {
+    margin: 1rem auto 0;
+    color: rgba(244, 239, 227, 0.56);
+    font-size: 0.76rem;
+  }
+
+  .plan-primary-link,
+  .plan-aside-link,
+  .plan-related header > a {
+    display: inline-flex;
+    gap: 0.65rem;
+    align-items: center;
+    min-height: 44px;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid currentColor;
+    color: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .plan-primary-link {
+    align-self: flex-start;
+    margin-top: 1.7rem;
+  }
+
+  .plan-primary-link span,
+  .plan-aside-link span,
+  .plan-related header > a span {
+    color: var(--color-brand-green);
+  }
+
+  .plan-detail-media {
+    position: relative;
+    display: flex;
+    min-height: 100%;
+    margin: 0;
+    overflow: clip;
+    background: #1b2b25;
+  }
+
+  .plan-detail-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 40, 32, 0) 58%, rgba(6, 40, 32, 0.62) 100%);
+    pointer-events: none;
+  }
+
+  .plan-detail-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .plan-detail-media figcaption {
+    position: absolute;
+    right: clamp(1.5rem, 4vw, 3rem);
+    bottom: clamp(1.5rem, 4vw, 2.5rem);
+    left: clamp(1.5rem, 4vw, 3rem);
+    display: flex;
+    z-index: 1;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(244, 239, 227, 0.5);
+    color: var(--color-footer-text);
+    text-shadow: 0 1px 12px rgba(6, 40, 32, 0.5);
+  }
+
+  .plan-detail-media figcaption span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .plan-detail-media figcaption strong {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+    font-weight: 400;
+  }
+
+  .plan-facts-band {
+    background: var(--color-sand);
+  }
+
+  .plan-facts-inner {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: min(92rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding-block: 1.2rem;
+  }
+
+  .plan-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+    padding: 0.2rem 1.1rem;
+    border-left: 1px solid rgba(6, 40, 32, 0.22);
+  }
+
+  .plan-fact:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .plan-fact span {
+    color: rgba(6, 40, 32, 0.72);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .plan-fact strong {
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+
+  .plan-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    width: min(92rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .plan-story .plan-eyebrow {
+    color: var(--color-primary);
+  }
+
+  .plan-story h2 {
+    margin: 0.8rem 0 0;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .plan-prose {
+    max-width: 40rem;
+    margin-top: 1.6rem;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  .plan-prose :global(p) {
+    margin: 0 0 1rem;
+  }
+
+  .plan-story-aside {
+    align-self: start;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .plan-story-aside h2 {
+    max-width: 12ch;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+  }
+
+  .plan-story-aside ul {
+    display: grid;
+    gap: 0;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--color-line);
+    list-style: none;
+  }
+
+  .plan-story-aside li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.88rem;
+  }
+
+  .plan-story-aside li span {
+    color: var(--color-primary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .plan-aside-note {
+    margin: 1.2rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .plan-aside-link {
+    margin-top: 1rem;
+    color: var(--color-ink);
+  }
+
+  .plan-aside-link span {
+    color: var(--color-brand-green-ink);
+  }
+
+  .plan-related {
+    padding-block: clamp(4rem, 7vw, 6.5rem);
+    background: #ebe6da;
+  }
+
+  .plan-related-inner {
+    width: min(92rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+  }
+
+  .plan-related header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+  }
+
+  .plan-related .plan-eyebrow {
+    color: var(--color-primary);
+  }
+
+  .plan-related h2 {
+    margin: 0.75rem 0 0;
+    font-size: clamp(2.3rem, 4vw, 3.8rem);
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+
+  .plan-related header > a {
+    flex: 0 0 auto;
+    color: var(--color-ink);
+  }
+
+  .plan-related header > a span {
+    color: var(--color-brand-green-ink);
+  }
+
+  .plan-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2.2rem);
+    margin-top: 2rem;
+  }
+
+  .plan-related-card {
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .plan-related-card > div {
+    overflow: clip;
+    aspect-ratio: 16 / 10;
+    background: var(--color-photo);
+  }
+
+  .plan-related-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms ease;
+  }
+
+  .plan-related-card:hover img {
+    transform: scale(1.025);
+  }
+
+  .plan-related-card > p {
+    margin: 0.9rem 0 0;
+    color: var(--color-primary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .plan-related-card h3 {
+    margin: 0.4rem 0 0;
+    font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+    line-height: 1;
+  }
+
+  .plan-related-card dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0.9rem 0 0;
+    border-top: 1px solid rgba(6, 40, 32, 0.26);
+  }
+
+  .plan-related-card dl div {
+    padding-block: 0.55rem;
+  }
+
+  .plan-related-card dl div + div {
+    padding-left: 0.7rem;
+    border-left: 1px solid rgba(6, 40, 32, 0.26);
+  }
+
+  .plan-related-card dt {
+    color: var(--color-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .plan-related-card dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 64rem) {
+    .plan-detail-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .plan-detail-copy {
+      border-right: 0;
+    }
+
+    .plan-detail-media {
+      min-height: 32rem;
+    }
+
+    .plan-facts-inner {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .plan-fact:nth-child(4) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .plan-detail-media {
+      min-height: 22rem;
+    }
+
+    .plan-facts-inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 0;
+    }
+
+    .plan-fact:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .plan-story,
+    .plan-related-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .plan-related header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

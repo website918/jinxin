@@ -1,7 +1,5 @@
 ---
-import { siteConfig } from "../../../site.config";
-
-const homesHref = siteConfig.sampleRoutes?.length ? "#homes" : "/products/";
+const homesHref = "/products/";
 ---
 
 <section class="home-end">
@@ -12,6 +10,7 @@ const homesHref = siteConfig.sampleRoutes?.length ? "#homes" : "/products/";
       <div class="home-end-links">
         <a href="/projects/">See our engineering <span aria-hidden="true">↗</span></a>
         <a href={homesHref}>Explore GSIN Homes <span aria-hidden="true">↗</span></a>
+        <a href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>

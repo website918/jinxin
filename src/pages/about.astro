@@ -1,20 +1,603 @@
 ---
 import ContactCta from "../components/sections/ContactCta.astro";
-import Container from "../components/ui/Container.astro";
-import company from "../data/company.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import company from "../data/company.json";
 import { makePageTitle } from "../lib/seo";
+
+const heroStats = [
+  { value: "1998", label: "Founded in Shenzhen" },
+  { value: "80", label: "Chinese cities reached" },
+  { value: "15", label: "Steel structure gold awards" },
+];
+const capabilities = [
+  {
+    number: "01",
+    title: "Engineering",
+    description: "Structural coordination for complex steel buildings, from supertall towers to long-span roofs.",
+  },
+  {
+    number: "02",
+    title: "Fabrication",
+    description: "Steel component production prepared for transport and site assembly.",
+  },
+  {
+    number: "03",
+    title: "Construction",
+    description: "Site delivery coordinated across structure, enclosure and finishing packages.",
+  },
+  {
+    number: "04",
+    title: "GSIN Homes",
+    description: "Four steel-framed villa plans delivered as a coordinated home system.",
+  },
+];
+const recordStats = [
+  { value: "72", label: "Supertall projects" },
+  { value: "62", label: "Long-span structures" },
+  { value: "12", label: "Prefabricated steel buildings" },
+  { value: "80", label: "Chinese cities reached" },
+];
+const licences = [
+  "Steel structure engineering professional contracting — Grade I",
+  "China steel structure manufacturing enterprise — Grade I",
+  "Building construction general contracting — Grade II",
+  "Ancient architecture professional contracting — Grade II",
+];
+const recognition = [
+  "15 China Steel Structure Gold Awards",
+  "2 National Quality Engineering Awards",
+  "National high-tech enterprise",
+  "National prefabricated construction industry base",
+  "Guangdong engineering technology research centre",
+  "Shenzhen specialised and sophisticated SME",
+];
 ---
-<BaseLayout title={makePageTitle("About")} description={company.description}>
-  <Container class="forge-basic">
-    <h1 class="forge-title">About {company.shortName || company.name}</h1>
-    <p class="forge-intro">{company.description}</p>
-    {(company.founded || company.location) && (
-      <dl class="forge-facts">
-        {company.founded && <div><dt>Established</dt><dd>{company.founded}</dd></div>}
-        {company.location && <div><dt>Location</dt><dd>{company.location}</dd></div>}
+
+<BaseLayout
+  title={makePageTitle("Company")}
+  description="GSIN is a Shenzhen-based steel construction company founded in 1998, delivering towers, long-span structures, prefabricated buildings and steel-framed homes."
+>
+  <section class="about-hero" aria-labelledby="about-hero-title">
+    <div class="about-hero-inner">
+      <p class="about-eyebrow">Company / GSIN</p>
+      <h1 id="about-hero-title">Built in Shenzhen.<br /><em>Engineered in steel.</em></h1>
+      <div class="about-hero-bottom">
+        <p>
+          Since 1998, GSIN has brought steel engineering, fabrication and construction together for towers,
+          long-span structures, prefabricated buildings and homes.
+        </p>
+        <dl class="about-hero-stats">
+          {heroStats.map((stat) => (
+            <div><dt>{stat.value}</dt><dd>{stat.label}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-story" aria-labelledby="about-story-title">
+    <div class="about-story-inner">
+      <figure class="about-story-media">
+        <img src="/media/company/gsin-steel-construction.jpg" alt="GSIN steel structure under construction above Shenzhen" loading="lazy" />
+        <figcaption>Steel structure construction / Shenzhen</figcaption>
+      </figure>
+
+      <div class="about-story-copy">
+        <p class="about-eyebrow">What we do</p>
+        <h2 id="about-story-title">One team from first drawing to final bolt.</h2>
+        <p class="about-story-lead">
+          GSIN connects design coordination, steel fabrication and site delivery within one organisation.
+        </p>
+        <p>
+          Its work spans steel structure contracting, prefabricated steel building delivery and the GSIN Homes
+          product line. The same engineering and delivery system supports projects at city scale and homes planned
+          from the structure up.
+        </p>
+
+        <dl class="about-story-facts">
+          <div><dt>Founded</dt><dd>{company.founded}, Shenzhen</dd></div>
+          <div><dt>NEEQ listing</dt><dd>2016</dd></div>
+          <div><dt>Stock code</dt><dd>839696</dd></div>
+          <div><dt>Head office</dt><dd>Longgang District, Shenzhen</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-capabilities" aria-labelledby="about-capabilities-title">
+    <div class="about-section-inner">
+      <header class="about-section-head">
+        <div>
+          <p class="about-eyebrow">Capabilities</p>
+          <h2 id="about-capabilities-title">One steel system, four ways to deliver.</h2>
+        </div>
+        <p>Engineering, production and construction stay connected across project types.</p>
+      </header>
+
+      <div class="about-capability-grid">
+        {capabilities.map((capability) => (
+          <article>
+            <span>{capability.number}</span>
+            <h3>{capability.title}</h3>
+            <p>{capability.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="about-record" aria-labelledby="about-record-title">
+    <div class="about-section-inner about-record-inner">
+      <div class="about-record-intro">
+        <p class="about-eyebrow">Record</p>
+        <h2 id="about-record-title">A body of work measured at scale.</h2>
+        <p>
+          Project experience ranges from 358.7-metre towers and 99-metre clear spans to complete prefabricated
+          buildings and steel-framed homes.
+        </p>
+      </div>
+      <dl class="about-record-stats">
+        {recordStats.map((stat) => (
+          <div><dt>{stat.value}</dt><dd>{stat.label}</dd></div>
+        ))}
       </dl>
-    )}
-  </Container>
+    </div>
+  </section>
+
+  <section class="about-credentials" aria-labelledby="about-credentials-title">
+    <div class="about-section-inner">
+      <header class="about-credentials-head">
+        <div>
+          <p class="about-eyebrow">Qualifications</p>
+          <h2 id="about-credentials-title">Certified to build. Recognised for the work.</h2>
+        </div>
+        <p>Qualifications and company recognition recorded in the current GSIN company profile.</p>
+      </header>
+
+      <div class="about-credentials-grid">
+        <div>
+          <h3>Licences</h3>
+          <ul>{licences.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Recognition</h3>
+          <ul>{recognition.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <ContactCta />
 </BaseLayout>
+
+<style>
+  .about-hero {
+    background: var(--color-primary-dark);
+    color: var(--color-footer-text);
+  }
+
+  .about-hero-inner,
+  .about-section-inner,
+  .about-story-inner {
+    width: min(92rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+  }
+
+  .about-hero-inner {
+    padding-block: clamp(4rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .about-eyebrow {
+    margin: 0;
+    color: var(--color-brand-green);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .about-hero h1 {
+    max-width: 14ch;
+    margin: 1.2rem 0 0;
+    font-size: clamp(3.8rem, 8vw, 7.6rem);
+    line-height: 0.87;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .about-hero h1 em {
+    color: var(--color-sand);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .about-hero-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
+    gap: 2rem;
+    align-items: end;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(244, 239, 227, 0.18);
+  }
+
+  .about-hero-bottom > p {
+    max-width: 44rem;
+    margin: 0;
+    color: rgba(244, 239, 227, 0.68);
+    font-size: clamp(0.98rem, 1.3vw, 1.14rem);
+    line-height: 1.7;
+  }
+
+  .about-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .about-hero-stats div {
+    min-width: 0;
+    padding-left: 1rem;
+    border-left: 1px solid rgba(244, 239, 227, 0.18);
+  }
+
+  .about-hero-stats div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .about-hero-stats dt {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.1vw, 3.1rem);
+    line-height: 1;
+  }
+
+  .about-hero-stats dd {
+    margin: 0.4rem 0 0;
+    color: rgba(244, 239, 227, 0.52);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
+    text-transform: uppercase;
+  }
+
+  .about-story {
+    padding-block: clamp(4.5rem, 8vw, 8rem);
+  }
+
+  .about-story-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.95fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .about-story-media {
+    margin: 0;
+    overflow: clip;
+    background: var(--color-photo);
+  }
+
+  .about-story-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .about-story-media figcaption {
+    padding: 0.65rem 0;
+    color: var(--color-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .about-story .about-eyebrow,
+  .about-section-head .about-eyebrow,
+  .about-record .about-eyebrow {
+    color: var(--color-primary);
+  }
+
+  .about-story h2,
+  .about-section-head h2,
+  .about-record h2,
+  .about-credentials h2 {
+    margin: 0.8rem 0 0;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  .about-story h2 {
+    max-width: 11ch;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    text-wrap: balance;
+  }
+
+  .about-story-copy > p:not(.about-eyebrow) {
+    max-width: 40rem;
+    margin: 1.2rem 0 0;
+    color: var(--color-muted);
+    line-height: 1.75;
+  }
+
+  .about-story-copy .about-story-lead {
+    color: var(--color-ink);
+    font-size: clamp(1.08rem, 1.35vw, 1.22rem);
+    line-height: 1.55;
+  }
+
+  .about-story-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 2rem 0 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .about-story-facts div {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .about-story-facts div:nth-child(odd) {
+    padding-right: 1rem;
+  }
+
+  .about-story-facts div:nth-child(even) {
+    padding-left: 1rem;
+    border-left: 1px solid var(--color-line);
+  }
+
+  .about-story-facts dt {
+    color: var(--color-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .about-story-facts dd {
+    margin: 0.35rem 0 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .about-capabilities {
+    padding-block: clamp(4rem, 7vw, 6.5rem);
+    background: #ebe6da;
+  }
+
+  .about-section-head,
+  .about-credentials-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 0.75fr);
+    gap: 3rem;
+    align-items: end;
+  }
+
+  .about-section-head h2,
+  .about-credentials h2 {
+    max-width: 15ch;
+    font-size: clamp(2.6rem, 4.8vw, 4.6rem);
+    text-wrap: balance;
+  }
+
+  .about-section-head > p,
+  .about-credentials-head > p {
+    max-width: 24rem;
+    margin: 0 0 0.35rem auto;
+    color: var(--color-muted);
+    line-height: 1.65;
+  }
+
+  .about-capability-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 2.5rem;
+    border-top: 1px solid rgba(6, 40, 32, 0.34);
+  }
+
+  .about-capability-grid article {
+    min-width: 0;
+    padding: 1.4rem clamp(1rem, 2vw, 1.8rem) 0;
+    border-right: 1px solid rgba(6, 40, 32, 0.2);
+  }
+
+  .about-capability-grid article:first-child {
+    padding-left: 0;
+  }
+
+  .about-capability-grid article:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .about-capability-grid span {
+    color: var(--color-brand-green-ink);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .about-capability-grid h3 {
+    margin: 0.8rem 0 0;
+    font-size: clamp(1.6rem, 2.2vw, 2.15rem);
+  }
+
+  .about-capability-grid p {
+    margin: 0.65rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.86rem;
+    line-height: 1.65;
+  }
+
+  .about-record {
+    padding-block: clamp(4rem, 7vw, 6.5rem);
+    background: var(--color-primary-dark);
+    color: var(--color-footer-text);
+  }
+
+  .about-record-inner {
+    display: grid;
+    grid-template-columns: minmax(18rem, 0.8fr) minmax(24rem, 1.2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+  }
+
+  .about-record .about-eyebrow {
+    color: var(--color-accent);
+  }
+
+  .about-record h2 {
+    max-width: 12ch;
+    font-size: clamp(2.7rem, 4.8vw, 4.8rem);
+    text-wrap: balance;
+  }
+
+  .about-record-intro > p:not(.about-eyebrow) {
+    max-width: 30rem;
+    margin: 1.3rem 0 0;
+    color: rgba(244, 239, 227, 0.6);
+    line-height: 1.7;
+  }
+
+  .about-record-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid rgba(244, 239, 227, 0.2);
+  }
+
+  .about-record-stats div {
+    padding: 1.25rem 1.25rem 1.25rem 0;
+    border-bottom: 1px solid rgba(244, 239, 227, 0.2);
+  }
+
+  .about-record-stats div:nth-child(even) {
+    padding-right: 0;
+    padding-left: 1.25rem;
+    border-left: 1px solid rgba(244, 239, 227, 0.2);
+  }
+
+  .about-record-stats dt {
+    font-family: var(--font-heading);
+    font-size: clamp(2.6rem, 4vw, 3.8rem);
+    line-height: 0.9;
+  }
+
+  .about-record-stats dd {
+    margin: 0.55rem 0 0;
+    color: rgba(244, 239, 227, 0.55);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .about-credentials {
+    padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  }
+
+  .about-credentials .about-eyebrow {
+    color: var(--color-primary);
+  }
+
+  .about-credentials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 5vw, 5rem);
+    margin-top: 2.5rem;
+  }
+
+  .about-credentials-grid h3 {
+    margin: 0;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .about-credentials-grid ul {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-credentials-grid li {
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 63.99rem) {
+    .about-story-inner,
+    .about-record-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .about-capability-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 1.5rem;
+    }
+
+    .about-capability-grid article:nth-child(2) {
+      padding-right: 0;
+      border-right: 0;
+    }
+
+    .about-capability-grid article:nth-child(3) {
+      padding-left: 0;
+      border-top: 1px solid rgba(6, 40, 32, 0.2);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .about-hero-bottom,
+    .about-section-head,
+    .about-credentials-head,
+    .about-credentials-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-section-head > p,
+    .about-credentials-head > p {
+      margin-left: 0;
+    }
+
+    .about-hero-stats {
+      gap: 0.75rem;
+    }
+  }
+
+  @media (max-width: 35rem) {
+    .about-capability-grid,
+    .about-story-facts {
+      grid-template-columns: 1fr;
+    }
+
+    .about-capability-grid article,
+    .about-capability-grid article:nth-child(2),
+    .about-capability-grid article:nth-child(3),
+    .about-capability-grid article:last-child {
+      padding: 1rem 0 0;
+      border-top: 1px solid rgba(6, 40, 32, 0.2);
+      border-right: 0;
+    }
+
+    .about-story-facts div:nth-child(even) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>

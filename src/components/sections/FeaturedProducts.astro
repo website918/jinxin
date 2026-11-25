@@ -1,10 +1,8 @@
 ---
 import { getPublishedProducts } from "../../lib/products";
-import { siteConfig } from "../../../site.config";
 
 const products = (await getPublishedProducts()).filter(({ data }) => data.featured).slice(0, 4);
-const sampleMode = Boolean(siteConfig.sampleRoutes?.length);
-const homesHref = sampleMode ? "#homes" : "/products/";
+const homesHref = "/products/";
 ---
 
 {products.length > 0 && (
@@ -23,7 +21,7 @@ const homesHref = sampleMode ? "#homes" : "/products/";
 
       <div class="home-plan-grid">
         {products.map(({ data }, index) => (
-          <a href={sampleMode ? "#homes" : `/products/${data.slug}/`} class="home-plan">
+          <a href={`/products/${data.slug}/`} class="home-plan">
             <div class="home-plan-media">
               {data.images[0] && <img src={data.images[0].src} alt={data.images[0].alt} loading="lazy" />}
               <span>0{index + 1}</span>

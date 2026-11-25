@@ -1,10 +1,9 @@
 ---
 import { getPublishedProducts } from "../../lib/products";
-import { siteConfig } from "../../../site.config";
 
 const products = await getPublishedProducts();
 const homeImage = products.find(({ data }) => data.slug === "chenyuan-150")?.data.images[0];
-const homesHref = siteConfig.sampleRoutes?.length ? "#homes" : "/products/";
+const homesHref = "/products/";
 ---
 
 <section class="home-hero" aria-labelledby="home-hero-title">

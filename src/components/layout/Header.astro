@@ -3,13 +3,7 @@ import company from "../../data/company.json";
 import { siteConfig } from "../../../site.config";
 
 const path = Astro.url.pathname;
-const sampleMode = Boolean(siteConfig.sampleRoutes?.length);
-const navigation = siteConfig.navigation.map((item) => {
-  if (!sampleMode) return item;
-  if (item.href === "/products/") return { ...item, href: "/#homes" };
-  if (item.href === "/about/") return { ...item, href: "/#company" };
-  return item;
-});
+const navigation = siteConfig.navigation;
 const isActive = (href: string) => {
   if (href === "/") return path === "/";
   if (href.includes("#")) return false;
@@ -35,8 +29,8 @@ const isActive = (href: string) => {
       ))}
     </nav>
 
-    <a href="/projects/" class="site-header-action">
-      View projects <span aria-hidden="true">↗</span>
+    <a href="/contact/" class="site-header-action">
+      Start a conversation <span aria-hidden="true">↗</span>
     </a>
 
     <button
@@ -57,7 +51,7 @@ const isActive = (href: string) => {
       {navigation.map((item) => (
         <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
       ))}
-      <a href="/projects/">View projects <span aria-hidden="true">↗</span></a>
+      <a href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
