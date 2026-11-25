@@ -5,6 +5,14 @@ import { siteConfig } from "../../../site.config";
 const navigation = siteConfig.sampleDetailSlug
   ? siteConfig.navigation.filter(({ href }) => href === "/" || href === "/products/")
   : siteConfig.navigation;
+const sampleMode = Boolean(siteConfig.sampleRoutes?.length);
+const footerNavigation = sampleMode
+  ? navigation.map((item) => {
+      if (item.href === "/products/") return { ...item, href: "/#homes" };
+      if (item.href === "/about/") return { ...item, href: "/#company" };
+      return item;
+    })
+  : navigation;
 const year = new Date().getFullYear();
 ---
 
@@ -20,7 +28,7 @@ const year = new Date().getFullYear();
 
     <nav aria-label="Footer navigation">
       <h2>Explore</h2>
-      <ul>{navigation.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+      <ul>{footerNavigation.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
     </nav>
 
     <div class="site-footer-capabilities">

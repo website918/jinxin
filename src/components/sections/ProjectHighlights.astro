@@ -1,8 +1,11 @@
 ---
 import { getPublishedProjects } from "../../lib/projects";
+import { siteConfig } from "../../../site.config";
 
 const projects = (await getPublishedProjects()).filter(({ data }) => data.featured).slice(0, 3);
 const [lead, ...rest] = projects;
+const sampleMode = Boolean(siteConfig.sampleRoutes?.length);
+const projectHref = (slug: string) => sampleMode && slug !== "bay-park-center" ? "/projects/" : `/projects/${slug}/`;
 ---
 
 {projects.length > 0 && (
@@ -34,7 +37,7 @@ const [lead, ...rest] = projects;
       {rest.length > 0 && (
         <div class="home-project-pair">
           {rest.map(({ data }, index) => (
-            <a href={`/projects/${data.slug}/`} class="home-project-small">
+            <a href={projectHref(data.slug)} class="home-project-small">
               <div class="home-project-image">
                 <img src={data.images[0]?.src} alt={data.images[0]?.alt ?? data.title} loading="lazy" />
                 <span class="home-project-number">0{index + 2}</span>

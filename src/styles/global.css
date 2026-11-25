@@ -36,6 +36,8 @@
   .site-header :focus-visible,
   .home-hero :focus-visible,
   .home-company :focus-visible,
+  .project-detail-hero :focus-visible,
+  .project-lead :focus-visible,
   .site-footer :focus-visible { outline-color: #f4efe3; }
   ::selection { background: var(--color-accent); color: var(--color-ink); }
 }

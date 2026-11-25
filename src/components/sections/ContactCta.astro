@@ -1,3 +1,9 @@
+---
+import { siteConfig } from "../../../site.config";
+
+const homesHref = siteConfig.sampleRoutes?.length ? "#homes" : "/products/";
+---
+
 <section class="home-end">
   <div class="home-end-inner">
     <p>Start with the site. We will bring the structure.</p>
@@ -5,7 +11,7 @@
       <h2>Build something that stands.</h2>
       <div class="home-end-links">
         <a href="/projects/">See our engineering <span aria-hidden="true">↗</span></a>
-        <a href="/products/">Explore GSIN Homes <span aria-hidden="true">↗</span></a>
+        <a href={homesHref}>Explore GSIN Homes <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>

@@ -37,11 +37,13 @@ const projects = defineCollection({
   schema: z.object({
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     title: z.string().min(1),
+    category: z.string().default(""),
     summary: z.string().min(1),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
     order: z.number().int().nonnegative().default(0),
     images: z.array(z.object({src: z.string().startsWith("/"), alt: z.string().min(1)})).default([]),
+    facts: z.array(z.object({label: z.string().min(1), value: z.string().min(1)})).default([]),
     products: z.array(z.string()).default([]),
   }),
 });

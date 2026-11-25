@@ -1,30 +1,302 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
-import Container from "../../components/ui/Container.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import ProductCard from "../../components/product/ProductCard.astro";
 import { getPublishedProjects } from "../../lib/projects";
-import { getPublishedProducts } from "../../lib/products";
-import { copy } from "../../lib/copy";
 import { makePageTitle } from "../../lib/seo";
+
 export async function getStaticPaths() {
-  return (await getPublishedProjects()).map(project => ({params: {slug: project.data.slug}, props: {project}}));
+  const projects = await getPublishedProjects();
+  return projects.map((project) => ({ params: { slug: project.data.slug }, props: { project } }));
 }
-interface Props { project: CollectionEntry<"projects">; }
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
 const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
-const related = (await getPublishedProducts()).filter(({data: product}) => data.products.includes(product.slug));
+const heroImage = data.images[0];
 ---
-<BaseLayout title={makePageTitle(data.title)} description={data.summary} image={data.images[0]?.src}>
-  <Container class="forge-catalog">
-    <a class="forge-text-link" href="/projects/">{copy.projects}</a>
-    <div class="forge-case-heading"><h1 class="forge-title">{data.title}</h1><p class="forge-intro">{data.summary}</p></div>
-    <div class="forge-case-photos">
-      {data.images.map(image => <img src={image.src} alt={image.alt} width="1000" height="640" loading="lazy" />)}
+
+<BaseLayout title={makePageTitle(data.title)} description={data.summary} image={heroImage?.src}>
+  <article class="project-detail">
+    <header class="project-detail-hero">
+      {heroImage && <img src={heroImage.src} alt={heroImage.alt} fetchpriority="high" />}
+      <div class="project-detail-hero-shade"></div>
+      <div class="project-detail-hero-inner">
+        <a class="project-back" href="/projects/">← All projects</a>
+        <p class="project-category">{data.category}</p>
+        <h1>{data.title}</h1>
+        <p class="project-lede">{data.summary}</p>
+      </div>
+    </header>
+
+    <section class="project-facts-band" aria-label="Project facts">
+      <div class="project-facts-inner">
+        {data.facts.map((fact) => (
+          <div class="project-fact">
+            <span>{fact.label}</span>
+            <strong>{fact.value}</strong>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="project-detail-body">
+      <div class="project-detail-copy">
+        <p class="project-eyebrow">Project narrative</p>
+        <h2>Engineering at the scale of the city.</h2>
+        <div class="project-prose">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="project-detail-aside">
+        <p class="project-eyebrow">Discuss a similar brief</p>
+        <h2>Bring us in early.</h2>
+        <p>
+          Share the site, programme and structural challenge. We will help define the steelwork approach and
+          the next step.
+        </p>
+        <a class="project-cta" href="/#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+
+    <div class="project-detail-footer">
+      <a href="/projects/">View all projects <span aria-hidden="true">↗</span></a>
     </div>
-    {project.body?.trim() && <article class="prose-site forge-case-body"><Content /></article>}
-    {related.length > 0 && <section class="forge-case-related"><h2 class="forge-heading">{copy.related}</h2><div class="forge-product-grid">{related.map(product => <ProductCard product={product} />)}</div></section>}
-    <a class="forge-text-link" href="#contact">{copy.inquiry}</a>
-  </Container>
+  </article>
 </BaseLayout>
+
+<style>
+  .project-detail-hero {
+    position: relative;
+    min-height: min(78vh, 52rem);
+    display: flex;
+    align-items: end;
+    overflow: hidden;
+    background: var(--color-primary-dark);
+    color: var(--color-footer-text);
+  }
+
+  .project-detail-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-detail-hero-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(6, 40, 32, 0.08) 0%, rgba(6, 40, 32, 0.16) 36%, rgba(6, 40, 32, 0.88) 100%),
+      linear-gradient(90deg, rgba(6, 40, 32, 0.64) 0%, rgba(6, 40, 32, 0.16) 62%);
+  }
+
+  .project-detail-hero-inner {
+    position: relative;
+    width: min(92rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding-block: clamp(4rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .project-back {
+    display: inline-block;
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .project-category {
+    margin: 0;
+    color: var(--color-sand);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .project-detail-hero h1 {
+    max-width: 18ch;
+    margin: 0.8rem 0 0;
+    font-size: clamp(3.4rem, 7vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+  }
+
+  .project-lede {
+    max-width: 44rem;
+    margin: 1.2rem 0 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.6;
+  }
+
+  .project-facts-band {
+    background: var(--color-sand);
+  }
+
+  .project-facts-inner {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: min(92rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding-block: 1.2rem;
+  }
+
+  .project-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+    padding: 0.2rem 1.2rem;
+    border-left: 1px solid rgba(6, 40, 32, 0.22);
+  }
+
+  .project-fact:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .project-fact span {
+    color: rgba(6, 40, 32, 0.78);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .project-fact strong {
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+
+  .project-detail-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    width: min(92rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .project-eyebrow {
+    margin: 0;
+    color: var(--color-brand-green-ink);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .project-detail-copy h2,
+  .project-detail-aside h2 {
+    margin: 0.75rem 0 0;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+
+  .project-prose {
+    max-width: 44rem;
+    margin-top: 1.5rem;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  .project-prose :global(p) {
+    margin: 0 0 1rem;
+  }
+
+  .project-detail-copy {
+    padding-top: 1rem;
+  }
+
+  .project-detail-aside {
+    align-self: start;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .project-detail-aside p:not(.project-eyebrow) {
+    margin: 1rem 0 0;
+    color: var(--color-muted);
+    line-height: 1.65;
+  }
+
+  .project-cta {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 1.5rem;
+    color: var(--color-ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45rem;
+    text-transform: uppercase;
+  }
+
+  .project-detail-footer {
+    width: min(92rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding-block: 1.5rem 4rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .project-detail-footer a {
+    display: inline-flex;
+    gap: 0.55rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid currentColor;
+    color: var(--color-ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 64rem) {
+    .project-facts-inner {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project-fact:nth-child(4) {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .project-detail-hero {
+      min-height: 34rem;
+    }
+
+    .project-facts-inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 1rem;
+    }
+
+    .project-fact:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .project-detail-body {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

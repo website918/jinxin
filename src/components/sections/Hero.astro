@@ -1,8 +1,10 @@
 ---
 import { getPublishedProducts } from "../../lib/products";
+import { siteConfig } from "../../../site.config";
 
 const products = await getPublishedProducts();
 const homeImage = products.find(({ data }) => data.slug === "chenyuan-150")?.data.images[0];
+const homesHref = siteConfig.sampleRoutes?.length ? "#homes" : "/products/";
 ---
 
 <section class="home-hero" aria-labelledby="home-hero-title">
@@ -15,7 +17,7 @@ const homeImage = products.find(({ data }) => data.slug === "chenyuan-150")?.dat
       </p>
       <div class="home-hero-actions">
         <a class="home-hero-button home-hero-button-solid" href="/projects/">Explore steelwork <span aria-hidden="true">↗</span></a>
-        <a class="home-hero-button" href="/products/">Discover GSIN Homes <span aria-hidden="true">↗</span></a>
+        <a class="home-hero-button" href={homesHref}>Discover GSIN Homes <span aria-hidden="true">↗</span></a>
       </div>
     </div>
 
@@ -37,7 +39,7 @@ const homeImage = products.find(({ data }) => data.slug === "chenyuan-150")?.dat
       <span class="home-hero-arrow" aria-hidden="true">↗</span>
     </a>
 
-    <a class="home-hero-panel" href="/products/" aria-label="Discover GSIN Homes">
+    <a class="home-hero-panel" href={homesHref} aria-label="Discover GSIN Homes">
       {homeImage && <img src={homeImage.src} alt={homeImage.alt} fetchpriority="high" />}
       <span class="home-hero-panel-copy">
         <span class="home-hero-index">02 / GSIN Homes</span>
